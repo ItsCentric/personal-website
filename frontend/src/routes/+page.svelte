@@ -220,10 +220,17 @@
 					<div class="mb-4 flex flex-col justify-between gap-2 lg:flex-row lg:items-center">
 						<p class="font-heading text-3xl font-bold">{currentProject.name}</p>
 						<div class="flex gap-2">
-							<Button href={currentProject.websiteUrl} target="_blank">
-								<p class="mr-1">Visit</p>
-								<ExternalLink size={16} />
-							</Button>
+							{#if currentProject.websiteUrl}
+								<Button href={currentProject.websiteUrl} target="_blank">
+									<p class="mr-1">Visit</p>
+									<ExternalLink size={16} />
+								</Button>
+							{:else}
+								<Button disabled>
+									<p class="mr-1">Visit</p>
+									<ExternalLink size={16} />
+								</Button>
+							{/if}
 							<Button
 								variant="outline"
 								target="_blank"
