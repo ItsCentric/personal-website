@@ -203,17 +203,17 @@
 							class={'w-full max-w-0.5 flex-none bg-white transition-all duration-100 group-hover:max-w-1' +
 								(currentProjectIndex === i ? ' max-w-1' : '')}
 						></div>
-						<div class='text-left'>
-                            <p class='text-muted text-sm'>{projectData.type}</p>
+						<div class="text-left">
+							<p class="text-sm text-muted">{projectData.type}</p>
 							<p class="text-left text-xl font-semibold">{projectData.name}</p>
 						</div>
 					</button>
 				{/each}
 			</div>
 			{#key currentProjectIndex}
-				<div in:fly={{ y: 40, duration: 400 }} class='lg:flex-1'>
+				<div in:fly={{ y: 40, duration: 400 }} class="lg:flex-1">
 					<img
-						src={PUBLIC_STRAPI_URL + currentProject.showcase.data[0].attributes.url}
+						src={currentProject.showcase.data[0].attributes.url}
 						alt={currentProject.name}
 						class="mb-8 aspect-video w-full rounded-lg shadow-lg"
 					/>
@@ -239,7 +239,7 @@
 					<p class="mb-4 text-muted">
 						{currentProject.description}
 					</p>
-					<div class="flex gap-2 flex-wrap">
+					<div class="flex flex-wrap gap-2">
 						{#each currentProject.technologies.split(',') as technology}
 							<Badge>{technology}</Badge>
 						{/each}
